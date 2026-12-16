@@ -1,10 +1,16 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:open_weather_example_flutter/src/constants/app_colors.dart';
-import 'package:open_weather_example_flutter/src/features/weather/application/providers.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:weather_app/src/constants/app_colors.dart';
+import 'package:weather_app/src/features/weather/application/providers.dart';
 
+/// Barre de recherche de ville.
+///
+/// Widget `ConsumerStatefulWidget` : il possède un [TextEditingController]
+/// (état local du champ) et écrit la ville validée dans [cityProvider]
+/// (état global Riverpod), ce qui déclenche le rechargement de la météo.
 class CitySearchBox extends ConsumerStatefulWidget {
   const CitySearchBox({super.key});
+
   @override
   ConsumerState<CitySearchBox> createState() => _CitySearchRowState();
 }
@@ -26,7 +32,6 @@ class _CitySearchRowState extends ConsumerState<CitySearchBox> {
     super.dispose();
   }
 
-  // circular radius
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -67,15 +72,17 @@ class _CitySearchRowState extends ConsumerState<CitySearchBox> {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                  child: Text('search',
-                      style: Theme.of(context).textTheme.bodyLarge),
+                  child: Text(
+                    'search',
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
                 ),
               ),
               onTap: () {
                 FocusScope.of(context).unfocus();
                 ref.read(cityProvider.notifier).state = _searchController.text;
               },
-            )
+            ),
           ],
         ),
       ),

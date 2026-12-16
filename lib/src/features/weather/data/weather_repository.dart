@@ -1,28 +1,33 @@
 import 'dart:convert';
-import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
-import 'package:open_weather_example_flutter/src/api/api.dart';
-import 'package:open_weather_example_flutter/src/api/api_keys.dart';
-import 'package:open_weather_example_flutter/src/features/weather/data/api_exception.dart';
-import 'package:open_weather_example_flutter/src/features/weather/domain/forecast/forecast.dart';
-import 'package:open_weather_example_flutter/src/features/weather/domain/weather/weather.dart';
+import 'package:weather_app/src/api/api.dart';
+import 'package:weather_app/src/features/weather/data/api_exception.dart';
+import 'package:weather_app/src/features/weather/domain/forecast/forecast.dart';
+import 'package:weather_app/src/features/weather/domain/weather/weather.dart';
 
-/// Weather Repository using the http client. Calls API methods and parses responses.
+/// Dépôt (repository) qui interroge l'API OpenWeatherMap via un [http.Client].
+///
+/// Il isole le reste de l'application des détails réseau :
+/// - construction de l'URL via [OpenWeatherMapAPI] ;
+/// - décodage du JSON et mapping vers les entités du domaine ([Weather],
+///   [Forecast]) ;
+/// - traduction des erreurs HTTP et réseau en [APIException] typées.
 class HttpWeatherRepository {
   HttpWeatherRepository({required this.api, required this.client});
   final OpenWeatherMapAPI api;
   final http.Client client;
 
   Future<Forecast> getForecast({required String city}) => _getData(
-        uri: api.forecast(city),
-        builder: (data) => Forecast.fromJson(data),
-      );
+    uri: api.forecast(city),
+    builder: (data) => Forecast.fromJson(data),
+  );
 
   Future<Weather> getWeather({required String city}) => _getData(
-        uri: api.weather(city),
-        builder: (data) => Weather.fromJson(data),
-      );
+    uri: api.weather(city),
+    builder: (data) => Weather.fromJson(data),
+  );
 
   Future<T> _getData<T>({
     required Uri uri,
@@ -41,23 +46,25 @@ class HttpWeatherRepository {
         default:
           throw UnknownException();
       }
-    } on SocketException catch (_) {
+    } on http.ClientException {
+      // Erreur réseau (DNS, connexion refusée, etc.) : le client HTTP la
+      // remonte sous forme de ClientException.
       throw NoInternetConnectionException();
     }
   }
 }
 
-/// Providers used by rest of the app
+/// Injection de dépendance : fournit le repository (et donc le client HTTP)
+/// aux providers qui en dépendent. Les tests peuvent surcharger ce provider
+/// avec un faux repository.
 final weatherRepositoryProvider = Provider<HttpWeatherRepository>((ref) {
-  /// Use the API key passed via --dart-define,
-  /// or fallback to the one defined in api_keys.dart
-  // set key to const
+  // Clé fournie au moment du lancement :
+  // flutter run --dart-define=API_KEY=ta_cle
   const apiKey = String.fromEnvironment(
     'API_KEY',
-    defaultValue: APIKeys.openWeatherAPIKey,
+    defaultValue: 'YOUR_API_KEY',
   );
-  return HttpWeatherRepository(
-    api: OpenWeatherMapAPI(apiKey),
-    client: http.Client(),
-  );
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return HttpWeatherRepository(api: OpenWeatherMapAPI(apiKey), client: client);
 });

@@ -1,7 +1,7 @@
-import 'package:open_weather_example_flutter/src/features/weather/domain/temperature.dart';
-import 'package:open_weather_example_flutter/src/features/weather/domain/weather/weather.dart';
+import 'package:weather_app/src/features/weather/domain/temperature.dart';
+import 'package:weather_app/src/features/weather/domain/weather/weather.dart';
 
-/// Derived model class used in the UI
+/// Modèle dérivé, prêt à être affiché par l'interface.
 class WeatherData {
   WeatherData({
     required this.temp,
@@ -12,14 +12,17 @@ class WeatherData {
     required this.icon,
   });
 
+  /// Transforme l'entité brute de l'API en données d'affichage :
+  /// températures en Celsius, date lisible et nom de l'icône.
   factory WeatherData.from(Weather weather) {
+    final info = weather.weatherInfo.first;
     return WeatherData(
       temp: Temperature.celsius(weather.weatherParams.temp),
       minTemp: Temperature.celsius(weather.weatherParams.tempMin),
       maxTemp: Temperature.celsius(weather.weatherParams.tempMax),
-      description: weather.weatherInfo[0].main,
+      description: info.main,
       date: DateTime.fromMillisecondsSinceEpoch(weather.dt * 1000),
-      icon: weather.weatherInfo[0].icon,
+      icon: info.icon,
     );
   }
 

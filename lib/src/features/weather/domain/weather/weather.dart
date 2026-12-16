@@ -3,10 +3,11 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'weather.freezed.dart';
 part 'weather.g.dart';
 
-// ignore_for_file:invalid_annotation_target
+/// Températures (en Kelvin, unité par défaut de l'API) renvoyées dans le
+/// champ `main` de la réponse OpenWeatherMap.
 @freezed
-class WeatherParams with _$WeatherParams {
-  factory WeatherParams({
+abstract class WeatherParams with _$WeatherParams {
+  const factory WeatherParams({
     required double temp,
     @JsonKey(name: 'temp_min') required double tempMin,
     @JsonKey(name: 'temp_max') required double tempMax,
@@ -16,9 +17,10 @@ class WeatherParams with _$WeatherParams {
       _$WeatherParamsFromJson(json);
 }
 
+/// Description textuelle et nom de l'icône d'une condition météo.
 @freezed
-class WeatherInfo with _$WeatherInfo {
-  factory WeatherInfo({
+abstract class WeatherInfo with _$WeatherInfo {
+  const factory WeatherInfo({
     required String main,
     required String description,
     required String icon,
@@ -28,10 +30,11 @@ class WeatherInfo with _$WeatherInfo {
       _$WeatherInfoFromJson(json);
 }
 
-/// Weather data parsed from the API response (not used directly in the UI)
+/// Entité météo telle que renvoyée par l'API (avant transformation en
+/// [WeatherData] pour l'affichage).
 @freezed
-class Weather with _$Weather {
-  factory Weather({
+abstract class Weather with _$Weather {
+  const factory Weather({
     @JsonKey(name: 'main') required WeatherParams weatherParams,
     @JsonKey(name: 'weather') required List<WeatherInfo> weatherInfo,
     required int dt,

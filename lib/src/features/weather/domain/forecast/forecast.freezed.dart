@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'forecast.dart';
@@ -9,148 +9,283 @@ part of 'forecast.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
-
-Forecast _$ForecastFromJson(Map<String, dynamic> json) {
-  return _Forecast.fromJson(json);
-}
 
 /// @nodoc
 mixin _$Forecast {
-  List<Weather> get list => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $ForecastCopyWith<Forecast> get copyWith =>
-      throw _privateConstructorUsedError;
+ List<Weather> get list;
+/// Create a copy of Forecast
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ForecastCopyWith<Forecast> get copyWith => _$ForecastCopyWithImpl<Forecast>(this as Forecast, _$identity);
+
+  /// Serializes this Forecast to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Forecast;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Forecast&&const DeepCollectionEquality().equals(other.list, _this.list));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Forecast;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list));
+}
+
+@override
+String toString() {
+  final _this = this as Forecast;
+  return 'Forecast(list: ${_this.list})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ForecastCopyWith<$Res> {
-  factory $ForecastCopyWith(Forecast value, $Res Function(Forecast) then) =
-      _$ForecastCopyWithImpl<$Res, Forecast>;
-  @useResult
-  $Res call({List<Weather> list});
-}
+abstract mixin class $ForecastCopyWith<$Res>  {
+  factory $ForecastCopyWith(Forecast value, $Res Function(Forecast) _then) = _$ForecastCopyWithImpl;
+@useResult
+$Res call({
+ List<Weather> list
+});
 
+
+
+
+}
 /// @nodoc
-class _$ForecastCopyWithImpl<$Res, $Val extends Forecast>
+class _$ForecastCopyWithImpl<$Res>
     implements $ForecastCopyWith<$Res> {
-  _$ForecastCopyWithImpl(this._value, this._then);
+  _$ForecastCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final Forecast _self;
+  final $Res Function(Forecast) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? list = null,
-  }) {
-    return _then(_value.copyWith(
-      list: null == list
-          ? _value.list
-          : list // ignore: cast_nullable_to_non_nullable
-              as List<Weather>,
-    ) as $Val);
-  }
+/// Create a copy of Forecast
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? list = null,}) {
+  return _then(Forecast(
+list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
+as List<Weather>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$ForecastImplCopyWith<$Res>
-    implements $ForecastCopyWith<$Res> {
-  factory _$$ForecastImplCopyWith(
-          _$ForecastImpl value, $Res Function(_$ForecastImpl) then) =
-      __$$ForecastImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({List<Weather> list});
 }
 
-/// @nodoc
-class __$$ForecastImplCopyWithImpl<$Res>
-    extends _$ForecastCopyWithImpl<$Res, _$ForecastImpl>
-    implements _$$ForecastImplCopyWith<$Res> {
-  __$$ForecastImplCopyWithImpl(
-      _$ForecastImpl _value, $Res Function(_$ForecastImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? list = null,
-  }) {
-    return _then(_$ForecastImpl(
-      list: null == list
-          ? _value._list
-          : list // ignore: cast_nullable_to_non_nullable
-              as List<Weather>,
-    ));
-  }
+/// Adds pattern-matching-related methods to [Forecast].
+extension ForecastPatterns on Forecast {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Forecast value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Forecast() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Forecast value)  $default,){
+final _that = this;
+switch (_that) {
+case _Forecast():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Forecast value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Forecast() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Weather> list)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Forecast() when $default != null:
+return $default(_that.list);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Weather> list)  $default,) {final _that = this;
+switch (_that) {
+case _Forecast():
+return $default(_that.list);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Weather> list)?  $default,) {final _that = this;
+switch (_that) {
+case _Forecast() when $default != null:
+return $default(_that.list);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ForecastImpl implements _Forecast {
-  _$ForecastImpl({required final List<Weather> list}) : _list = list;
 
-  factory _$ForecastImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ForecastImplFromJson(json);
+class _Forecast implements Forecast {
+  const _Forecast({required  List<Weather> list}): _list = list;
+  factory _Forecast.fromJson(Map<String, dynamic> json) => _$ForecastFromJson(json);
 
-  final List<Weather> _list;
-  @override
-  List<Weather> get list {
-    if (_list is EqualUnmodifiableListView) return _list;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_list);
-  }
+ final  List<Weather> _list;
+@override List<Weather> get list {
+  if (_list is EqualUnmodifiableListView) return _list;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_list);
+}
 
-  @override
-  String toString() {
+
+/// Create a copy of Forecast
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ForecastCopyWith<_Forecast> get copyWith => __$ForecastCopyWithImpl<_Forecast>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ForecastToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Forecast&&const DeepCollectionEquality().equals(other.list, _list));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list));
+}
+
+@override
+String toString() {
     return 'Forecast(list: $list)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ForecastImpl &&
-            const DeepCollectionEquality().equals(other._list, _list));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_list));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ForecastImplCopyWith<_$ForecastImpl> get copyWith =>
-      __$$ForecastImplCopyWithImpl<_$ForecastImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$ForecastImplToJson(
-      this,
-    );
-  }
 }
 
-abstract class _Forecast implements Forecast {
-  factory _Forecast({required final List<Weather> list}) = _$ForecastImpl;
 
-  factory _Forecast.fromJson(Map<String, dynamic> json) =
-      _$ForecastImpl.fromJson;
-
-  @override
-  List<Weather> get list;
-  @override
-  @JsonKey(ignore: true)
-  _$$ForecastImplCopyWith<_$ForecastImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$ForecastCopyWith<$Res> implements $ForecastCopyWith<$Res> {
+  factory _$ForecastCopyWith(_Forecast value, $Res Function(_Forecast) _then) = __$ForecastCopyWithImpl;
+@override @useResult
+$Res call({
+ List<Weather> list
+});
+
+
+
+
+}
+/// @nodoc
+class __$ForecastCopyWithImpl<$Res>
+    implements _$ForecastCopyWith<$Res> {
+  __$ForecastCopyWithImpl(this._self, this._then);
+
+  final _Forecast _self;
+  final $Res Function(_Forecast) _then;
+
+/// Create a copy of Forecast
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? list = null,}) {
+  return _then(_Forecast(
+list: null == list ? _self._list : list // ignore: cast_nullable_to_non_nullable
+as List<Weather>,
+  ));
+}
+
+
+}
+
+// dart format on

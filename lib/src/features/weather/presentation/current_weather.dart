@@ -1,11 +1,14 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:open_weather_example_flutter/src/features/weather/application/providers.dart';
-import 'package:open_weather_example_flutter/src/features/weather/domain/weather/weather_data.dart';
-import 'package:open_weather_example_flutter/src/features/weather/presentation/weather_icon_image.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:weather_app/src/features/weather/application/providers.dart';
+import 'package:weather_app/src/features/weather/domain/weather/weather_data.dart';
+import 'package:weather_app/src/features/weather/presentation/weather_icon_image.dart';
 
+/// Bloc « météo actuelle » : affiche le nom de la ville puis l'état
+/// loading / data / error du provider [currentWeatherProvider].
 class CurrentWeather extends ConsumerWidget {
   const CurrentWeather({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final weatherDataValue = ref.watch(currentWeatherProvider);
@@ -17,31 +20,33 @@ class CurrentWeather extends ConsumerWidget {
         weatherDataValue.when(
           data: (weatherData) => CurrentWeatherContents(data: weatherData),
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, __) => Text(e.toString()),
+          error: (e, _) => Text(e.toString()),
         ),
       ],
     );
   }
 }
 
-class CurrentWeatherContents extends ConsumerWidget {
+/// Affichage de la météo actuelle une fois les données reçues.
+class CurrentWeatherContents extends StatelessWidget {
   const CurrentWeatherContents({super.key, required this.data});
   final WeatherData data;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-
     final temp = data.temp.celsius.toInt().toString();
     final minTemp = data.minTemp.celsius.toInt().toString();
     final maxTemp = data.maxTemp.celsius.toInt().toString();
-    final highAndLow = 'H:$maxTemp° L:$minTemp°';
+    final highAndLow = 'H:$maxTemp°  L:$minTemp°';
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         WeatherIconImage(iconUrl: data.iconUrl, size: 120),
-        Text(temp, style: textTheme.displayMedium),
+        Text('$temp°', style: textTheme.displayMedium),
         Text(highAndLow, style: textTheme.bodyMedium),
+        const SizedBox(height: 4),
+        Text(data.description, style: textTheme.bodyLarge),
       ],
     );
   }
