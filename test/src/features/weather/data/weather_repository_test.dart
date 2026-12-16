@@ -68,6 +68,11 @@ void main() {
   late OpenWeatherMapAPI api;
   late HttpWeatherRepository weatherRepository;
 
+  setUpAll(() {
+    // Requis par mocktail pour utiliser `any()` sur un paramètre de type Uri.
+    registerFallbackValue(Uri());
+  });
+
   setUp(() {
     mockHttpClient = MockHttpClient();
     api = OpenWeatherMapAPI('apiKey');
