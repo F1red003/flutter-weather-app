@@ -3,8 +3,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'weather.freezed.dart';
 part 'weather.g.dart';
 
-/// Températures (en Kelvin, unité par défaut de l'API) renvoyées dans le
-/// champ `main` de la réponse OpenWeatherMap.
+/// Températures renvoyées dans le champ `main` de la réponse OpenWeatherMap
+/// (en Celsius grâce au paramètre `units=metric` de la requête).
 @freezed
 abstract class WeatherParams with _$WeatherParams {
   const factory WeatherParams({
